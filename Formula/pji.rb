@@ -1,25 +1,25 @@
 class Pji < Formula
   desc "A CLI for managing, finding, and opening Git repositories."
   homepage "https://github.com/zhanba/pji"
-  version "0.2.0"
+  version "0.3.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/zhanba/pji/releases/download/v0.2.0/pji-aarch64-apple-darwin.tar.xz"
-      sha256 "dec03f2b1e7b411aa992f2f3f6f3e43fdfbd96708f7b4c35bb75a13f74e8a657"
+      url "https://github.com/zhanba/pji/releases/download/v0.3.0/pji-aarch64-apple-darwin.tar.xz"
+      sha256 "453c7714a2969205f4977672e7041a1dfd2e2ddcc6bfcd0ea6daeaea54c5d1d0"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/zhanba/pji/releases/download/v0.2.0/pji-x86_64-apple-darwin.tar.xz"
-      sha256 "6a3cd78300f5215f822d4428aaf15f4f35912629158f108350a1c7e4de96f652"
+      url "https://github.com/zhanba/pji/releases/download/v0.3.0/pji-x86_64-apple-darwin.tar.xz"
+      sha256 "34dcd46570fe52bd213211279cc81fe74807f6c609d384dd655df6a2b4f185db"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/zhanba/pji/releases/download/v0.2.0/pji-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "a3ee708174bb2f175987aef90a8b330bc9eaa93cee7b4eae3ea13e92555d0815"
+      url "https://github.com/zhanba/pji/releases/download/v0.3.0/pji-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "e48389c25c48cb316480aeba0d9922a90298d67e22359801e408bd04fdb5d34e"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/zhanba/pji/releases/download/v0.2.0/pji-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "88fbeb048416f7af6b9932c2402c83ac3c2b6b21d95de58df54dcacd691d7b99"
+      url "https://github.com/zhanba/pji/releases/download/v0.3.0/pji-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "4359760886ff757589cf7b004b6d5a4a09523a06a5d1c78e030825fc580916d2"
     end
   end
   license "MIT"
@@ -48,10 +48,18 @@ class Pji < Formula
   end
 
   def install
-    bin.install "pji" if OS.mac? && Hardware::CPU.arm?
-    bin.install "pji" if OS.mac? && Hardware::CPU.intel?
-    bin.install "pji" if OS.linux? && Hardware::CPU.arm?
-    bin.install "pji" if OS.linux? && Hardware::CPU.intel?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "pji"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "pji"
+    end
+    if OS.linux? && Hardware::CPU.arm?
+      bin.install "pji"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "pji"
+    end
 
     install_binary_aliases!
 
