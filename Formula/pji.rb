@@ -1,25 +1,25 @@
 class Pji < Formula
   desc "A CLI for managing, finding, and opening Git repositories."
   homepage "https://github.com/zhanba/pji"
-  version "0.3.0"
+  version "0.3.1"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/zhanba/pji/releases/download/v0.3.0/pji-aarch64-apple-darwin.tar.xz"
-      sha256 "453c7714a2969205f4977672e7041a1dfd2e2ddcc6bfcd0ea6daeaea54c5d1d0"
+      url "https://github.com/zhanba/pji/releases/download/v0.3.1/pji-aarch64-apple-darwin.tar.xz"
+      sha256 "6d5027e6117cdf77e38de4b511b647eb025f1632053d41db9ce5bf36654599c9"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/zhanba/pji/releases/download/v0.3.0/pji-x86_64-apple-darwin.tar.xz"
-      sha256 "34dcd46570fe52bd213211279cc81fe74807f6c609d384dd655df6a2b4f185db"
+      url "https://github.com/zhanba/pji/releases/download/v0.3.1/pji-x86_64-apple-darwin.tar.xz"
+      sha256 "b66c604b25703d4490f41e1d34abf5da3e612936f03d2f76c1f71a0e28153a89"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/zhanba/pji/releases/download/v0.3.0/pji-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "e48389c25c48cb316480aeba0d9922a90298d67e22359801e408bd04fdb5d34e"
+      url "https://github.com/zhanba/pji/releases/download/v0.3.1/pji-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "631df0571b775ddf03cfba94f0a1227c0eddddbc26c44ada63bdaf2798914f0e"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/zhanba/pji/releases/download/v0.3.0/pji-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "4359760886ff757589cf7b004b6d5a4a09523a06a5d1c78e030825fc580916d2"
+      url "https://github.com/zhanba/pji/releases/download/v0.3.1/pji-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "972541c324e7f3d5a975737e1f8876ba1fb6b0b1853637e768ccf375cdaf7334"
     end
   end
   license "MIT"
