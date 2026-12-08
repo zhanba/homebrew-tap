@@ -1,28 +1,32 @@
 class Loka < Formula
   desc "Loka command-line server for the mobile app"
   homepage "https://tryloka.dev"
-  version "1.14.1"
+  version "1.16.0"
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/zhanba/loka/releases/download/cli/v1.14.1/cli-aarch64-apple-darwin.tar.xz"
-    sha256 "2e30105ad1abc303ab792f40dd04caf4c93e9ca00a66a6bb93683989d9d01267"
+    url "https://github.com/zhanba/loka/releases/download/cli/v1.16.0/cli-aarch64-apple-darwin.tar.xz"
+    sha256 "66d089c7be633a9acdb2e52ebd0843445eef87f9b5804eb910f1eaca4bdc06a7"
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/zhanba/loka/releases/download/cli/v1.14.1/cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "a59c40acf13c9f04f62170dbbd7fee8ebcb35d47847b429b03f1f6392719cbae"
+      url "https://github.com/zhanba/loka/releases/download/cli/v1.16.0/cli-aarch64-unknown-linux-musl.tar.xz"
+      sha256 "d030c6bdc171c152e02ce0ef8df549a200c7e54b46e0033bafd6bcfe640de277"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/zhanba/loka/releases/download/cli/v1.14.1/cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "f793254c7449990e44c5747f21b1f169b2d6ba2108eb74816268cbd67a181bf0"
+      url "https://github.com/zhanba/loka/releases/download/cli/v1.16.0/cli-x86_64-unknown-linux-musl.tar.xz"
+      sha256 "8ac5f968dd05362753cbff400daad6d097a3a18dcb1344544e8c15eb8d2fd7a2"
     end
   end
   license "MIT"
 
   BINARY_ALIASES = {
-    "aarch64-apple-darwin":      {},
-    "aarch64-unknown-linux-gnu": {},
-    "x86_64-pc-windows-gnu":     {},
-    "x86_64-unknown-linux-gnu":  {},
+    "aarch64-apple-darwin":               {},
+    "aarch64-unknown-linux-gnu":          {},
+    "aarch64-unknown-linux-musl-dynamic": {},
+    "aarch64-unknown-linux-musl-static":  {},
+    "x86_64-pc-windows-gnu":              {},
+    "x86_64-unknown-linux-gnu":           {},
+    "x86_64-unknown-linux-musl-dynamic":  {},
+    "x86_64-unknown-linux-musl-static":   {},
   }.freeze
 
   def target_triple
